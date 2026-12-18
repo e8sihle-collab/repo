@@ -66,5 +66,10 @@ for label, algo in (("MD5Sum", "md5"), ("SHA256", "sha256")):
 cards = "\n".join(f'<li><a href="{html.escape(rel,quote=True)}">{html.escape(meta.get("name") or meta["package"])}</a> <span>{html.escape(meta["version"])}</span></li>' for _,meta,rel in entries)
 page = (root / "landing.html").read_text(encoding="utf-8").replace("<!-- PACKAGE_LIST -->",cards or "<li>No packages published yet.</li>")
 (out / "index.html").write_text(page, encoding="utf-8")
+# Place the source icons alongside Release and Packages for Sileo.
+for icon in ("CydiaIcon.png", "CydiaIcon@2x.png", "CydiaIcon@3x.png"):
+    asset = root / icon
+    if asset.is_file():
+        shutil.copyfile(asset, out / icon)
 (out / ".nojekyll").touch()
 print(f"Indexed {len(entries)} packages in {out}")
