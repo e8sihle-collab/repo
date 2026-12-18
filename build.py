@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+import bz2, gzip, hashlib, html, re, shutil, subprocess, sys
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+out = Path(sys.argv[1] if len(sys.argv) == 2 else root / "_site").resolve()
+if out.exists() and any(out.iterdir()):
+    raise SystemExit(f"Choose an empty output folder: {out}")
+(out / "debs").mkdir(parents=True, exist_ok=True)
+arch = "iphoneos-arm64"
+entries = []
+seen = set()
+for deb in sorted((root / "debs").glob("*.deb")):
+    if deb.is_symlink() or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.+~-]*\.deb", deb.name):
+        raise SystemExit(f"Unsafe package filename: {deb.name}")
+    ctl = subprocess.check_output(["dpkg-deb", "--field", str(deb)], text=True).strip("\n")
+    fields = {}
+    lines = []
+    keep = False
+    for line in ctl.splitlines():
+        if line.startswith((" ", "\t")):
+            if keep:
+                lines.append(line)
+            continue
+        key, sep, value = line.partition(":")
+        if not sep or not re.fullmatch(r"[A-Za-z0-9-]+", key):
+            raise SystemExit(f"Invalid control field in {deb.name}")
+        key = key.lower()
+        if key in fields:
+            raise SystemExit(f"Duplicate control field in {deb.name}: {key}")
+        fields[key] = value.strip()
+        keep = key not in {"filename","size","md5sum","sha1","sha256","sha512"}
+        if keep:
+            lines.append(line)
+    if fields.get("architecture") not in {arch, "all"}:
+        raise SystemExit(f"{deb.name}: expected rootless {arch} or all")
+    if not all(fields.get(k) for k in ("package","version","description")):
+        raise SystemExit(f"{deb.name}: missing required package metadata")
+    ident = (fields["package"], fields["version"], fields["architecture"])
+    if ident in seen:
+        raise SystemExit(f"Duplicate package/version/architecture: {ident}")
+    seen.add(ident)
+    subprocess.run(["dpkg", "--validate-version", fields["version"]], check=True)
+    subprocess.run(["dpkg", "--validate-pkgname", fields["package"]], check=True)
+    data = deb.read_bytes()
+    rel = "debs/" + deb.name
+    (out / rel).write_bytes(data)
+    lines.extend([f"Filename: ./{rel}", f"Size: {len(data)}",
+                  f"MD5sum: {hashlib.md5(data).hexdigest()}",
+                  f"SHA256: {hashlib.sha256(data).hexdigest()}"])
+    entries.append(("\n".join(lines), fields, rel))
+
+packages = "".join(row[0]+"\n\n" for row in entries).encode()
+indexes = {"Packages":packages, "Packages.gz":gzip.compress(packages, mtime=0),
+           "Packages.bz2":bz2.compress(packages)}
+for name, data in indexes.items():
+    (out / name).write_bytes(data)
+release = ("Origin: e8 Tweaks\nLabel: e8 Tweaks\nSuite: stable\n"
+           "Version: 1.0\nArchitectures: iphoneos-arm64\n"
+           "Components: main\nDescription: Rootless iOS tweaks by e8\n")
+for label, algo in (("MD5Sum", "md5"), ("SHA256", "sha256")):
+    release += label+":\n"
+    for name, data in indexes.items():
+        release += f" {hashlib.new(algo,data).hexdigest()} {len(data)} {name}\n"
+(out / "Release").write_text(release, encoding="utf-8")
+cards = "\n".join(f'<li><a href="{html.escape(rel,quote=True)}">{html.escape(meta.get("name") or meta["package"])}</a> <span>{html.escape(meta["version"])}</span></li>' for _,meta,rel in entries)
+page = (root / "landing.html").read_text(encoding="utf-8").replace("<!-- PACKAGE_LIST -->",cards or "<li>No packages published yet.</li>")
+(out / "index.html").write_text(page, encoding="utf-8")
+(out / ".nojekyll").touch()
+print(f"Indexed {len(entries)} packages in {out}")
