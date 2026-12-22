@@ -83,7 +83,7 @@ for icon in ("CydiaIcon.png", "CydiaIcon@2x.png", "CydiaIcon@3x.png"):
     if asset.is_file():
         shutil.copyfile(asset, out / icon)
 # Explicit allowlist: never copy private source, installers or logs into Pages.
-for name in ("e8WALiquid.html", "e8WALiquid.json", "e8WALiquid-icon.png", "e8WALiquid-10.0.0-rc9-universal.dylib"):
+for name in ("e8WALiquid.html", "e8WALiquid.json", "e8WALiquid-icon.png", "e8WALiquid-10.0.0-rc9-universal.dylib", "after-hours-story.jpg"):
     asset = root / name
     if asset.is_file():
         shutil.copyfile(asset, out / name)
