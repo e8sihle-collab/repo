@@ -1,20 +1,29 @@
 # e8 Tweaks
 
-Rootless iOS tweak distribution. Intended source after GitHub Pages is deployed:
-https://e8sihle-collab.github.io/repo/
+Independent rootless iOS tweaks by [e8sihle](https://github.com/e8sihle-collab). Not affiliated with WhatsApp or Apple.
 
-## Publish a tweak
+## Install the source
 
-1. Build and test the rootless Theos package (`THEOS_PACKAGE_SCHEME = rootless` and `make package FINALPACKAGE=1`).
-2. Open the repository's `debs/` folder on GitHub, then choose **Add file → Upload files**. Upload the versioned `.deb` directly to `main`; do not upload a `.sh` installer here. Bump the package version for an update.
-3. Open **Actions → Publish e8 Tweaks** and check that it finishes. Refresh Sileo after deployment. No manual index edits are required.
-4. To pull a release, remove the affected `.deb` from `debs/` and verify the next deploy. This doesn't uninstall copies users already installed.
+Add **https://e8sihle-collab.github.io/repo/** to Sileo, or visit the [public repository site](https://e8sihle-collab.github.io/repo/).
 
-## Initial GitHub setup
+## e8WALiquid 10.0.0 RC9 • Free public release candidate
 
-1. Create the public repository `e8sihle-collab/repo` with default branch `main`.
-2. Commit the contents of this folder, including the hidden `.github` folder. Do not upload the ZIP as a single file.
-3. In **Settings → Pages**, set **Source** to **GitHub Actions**. From **Actions → Publish e8 Tweaks**, choose **Run workflow** if needed.
-4. Check that the source URL, `Release`, and `Packages` load. Then add the source to Sileo on your phone and test a release from that device.
+Adaptive glass for WhatsApp: native Chats, Calls and Updates layouts, adaptive header pills, menus and photo controls, responsive rim/sheen and spring motion. Optional developer tools are off by default.
 
-Only put files here that you intend to share publicly. Do not commit source projects, device logs, or secrets. This starter has no signing key and the package repository metadata is unsigned. GitHub Pages serves files over HTTPS. No tweak binaries are included.
+- [Release details, compatibility, credits and privacy](https://e8sihle-collab.github.io/repo/e8WALiquid.html)
+- [Universal rootless DEB](https://e8sihle-collab.github.io/repo/debs/e8WALiquid-10.0.0-rc9-arm64e-universal.deb) (ARM64 + ARM64E; minimum compiled target iOS 15.5)
+- [Raw universal dylib](https://e8sihle-collab.github.io/repo/e8WALiquid-10.0.0-rc9-universal.dylib) (for inspection only; use DEB to install)
+- [Support / issue reports](https://github.com/e8sihle-collab/repo/issues). Please remove any private chat content or personal information from reports.
+
+CI and package verification passed. Real-device compatibility across WhatsApp and iOS versions is not yet certified. Requires compatible LiquidAss, libSandy, PreferenceLoader and tweak injection. Keep a working backup and don't force an overwrite.
+
+Credits: **e8sihle** (tweak); [dylv / winaviation and contributors](https://github.com/winaviation-tweaks/liquidass) (LiquidAss rendering dependency); [opa334](https://github.com/opa334/libSandy) (libSandy shared settings dependency). Neither dependency is bundled or redistributed by this repository.
+
+## Publish an update
+
+1. Build and test a rootless Theos package. Keep editable source and device logs in private development storage.
+2. Upload one versioned universal DEB per package/version to `debs/` on main. Bump the version for updates.
+3. Check Actions → Publish e8 Tweaks; refresh Sileo once Pages deploys.
+4. Remove an affected DEB from main to pull a release, then verify the next deployment. This does not uninstall existing copies.
+
+Package indexes are generated automatically. Repository metadata is unsigned and served through HTTPS. No source projects, device logs or secrets belong here.
