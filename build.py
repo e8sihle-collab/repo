@@ -42,6 +42,17 @@ for deb in sorted((root / "debs").glob("*.deb")):
     seen.add(ident)
     subprocess.run(["dpkg", "--validate-version", fields["version"]], check=True)
     subprocess.run(["dpkg", "--validate-pkgname", fields["package"]], check=True)
+    # Public test release metadata lives in the repository; preserve the verified DEB bytes.
+    if ident[:2] == ("com.e8sihle.waliquid", "10.0.0~rc9"):
+        base = "https://e8sihle-collab.github.io/repo/"
+        lines = [s for s in lines if s.partition(":")[0].lower() not in {"icon", "homepage", "depiction", "sileodepiction", "description"}]
+        lines.extend([
+            "Description: Adaptive Liquid Glass for WhatsApp. Free public release candidate; device testing continues.",
+            "Icon: " + base + "e8WALiquid-icon.png",
+            "Homepage: " + base + "e8WALiquid.html",
+            "Depiction: " + base + "e8WALiquid.html",
+            "SileoDepiction: " + base + "e8WALiquid.json",
+        ])
     data = deb.read_bytes()
     rel = "debs/" + deb.name
     (out / rel).write_bytes(data)
@@ -71,5 +82,10 @@ for icon in ("CydiaIcon.png", "CydiaIcon@2x.png", "CydiaIcon@3x.png"):
     asset = root / icon
     if asset.is_file():
         shutil.copyfile(asset, out / icon)
+# Explicit allowlist: never copy private source, installers or logs into Pages.
+for name in ("e8WALiquid.html", "e8WALiquid.json", "e8WALiquid-icon.png", "e8WALiquid-10.0.0-rc9-universal.dylib"):
+    asset = root / name
+    if asset.is_file():
+        shutil.copyfile(asset, out / name)
 (out / ".nojekyll").touch()
 print(f"Indexed {len(entries)} packages in {out}")

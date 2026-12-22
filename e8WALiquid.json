@@ -1,0 +1,93 @@
+{
+  "minVersion": "0.4",
+  "class": "DepictionTabView",
+  "tintColor": "#279C80",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "Details",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "e8WALiquid"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Bring adaptive translucent glass, responsive highlights, sheen and elastic motion to WhatsApp. RC9 preserves native Chats, Calls and Updates layouts, while styling conversation controls, name pills, photos, menus and typing surfaces. Select WhatsApp, e8 Glass or LiquidAss Studio in Settings. Developer tools are off by default."
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Compatibility"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**Free public release candidate.** Built for rootless iOS 15.5+ (ARM64 + ARM64E); tested by CI, not certified across all devices or WhatsApp versions. Requires compatible LiquidAss, libSandy, PreferenceLoader and tweak injection. If a surface is unsupported it may retain the original appearance."
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Version",
+          "text": "10.0.0 RC9"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Author",
+          "text": "e8sihle"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Price",
+          "text": "Free"
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Credits"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Made by **e8sihle** (e8 Tweaks). Rendering dependency: LiquidAss by dylv / winaviation and contributors. Shared settings: libSandy by opa334. Dependencies are required separately, not bundled or claimed as e8 work. Independent; not affiliated with WhatsApp or Apple."
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "LiquidAss by dylv",
+          "action": "https://github.com/winaviation-tweaks/liquidass"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "libSandy by opa334",
+          "action": "https://github.com/opa334/libSandy"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "e8 support and issues",
+          "action": "https://github.com/e8sihle-collab/repo/issues"
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Privacy"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "No automatic uploads or analytics in this tweak. Optional developer captures record visible UI structure, classes and layout metadata; screen structure may be sensitive. Review and redact any report before sharing. Use GitHub Issues for bugs without private messages or personal data."
+        }
+      ]
+    },
+    {
+      "class": "DepictionStackView",
+      "tabname": "Changes",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "10.0.0 RC9"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Native home layouts on Chats, Calls and Updates.\n- Adaptive header/name-pill fit, photo actions and typing indicators.\n- Refined rim, sheen, spring motion and coverage recovery.\n- Restored developer controls and optional capture tools.\n- Kept voice-note fades and verified the iOS 15.5 compile target."
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "This is a release candidate. Verify on your device before relying on it."
+        }
+      ]
+    }
+  ]
+}
