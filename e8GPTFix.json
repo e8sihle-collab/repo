@@ -1,0 +1,91 @@
+{
+  "minVersion": "0.4",
+  "class": "DepictionTabView",
+  "tintColor": "#279C80",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "Details",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "e8GPT Fix"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Unofficial legacy ChatGPT HTTP status diagnostics, opt-in exact-build crash recovery and official website shortcuts in Hybrid Mode."
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Experimental beta"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**Recovery is OFF by default.** It targets only ChatGPT 1.2024.348 (build 12643679358) with an exact runtime fingerprint. It may omit conversation entries or cause crashes. Device testing is pending; CI compilation does not establish functional compatibility."
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Version",
+          "text": "0.4.0 beta 2"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Author",
+          "text": "e8sihle"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Price",
+          "text": "Free"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "License",
+          "text": "MIT"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Architecture",
+          "text": "Rootless ARM64 + ARM64e"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Build target",
+          "text": "iOS 15.0+; intended legacy iOS 16"
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Privacy and compatibility"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Local HTTP status diagnostics and user-triggered log export. No automatic uploads. Required updates and server authorization are unchanged. Unofficial; not affiliated with OpenAI. No proprietary app or framework included."
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "MIT open source",
+          "action": "https://github.com/e8sihle-collab/repo/tree/main/source/e8GPTFix"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Support / report issues",
+          "action": "https://github.com/e8sihle-collab/repo/issues"
+        }
+      ]
+    },
+    {
+      "class": "DepictionStackView",
+      "tabname": "Changes",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "0.4.0 beta 2"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Rebranded to e8GPT Fix.\n- Original e8 artwork.\n- Opt-in experimental recovery and optional reminder suppression reset to OFF for upgrades.\n- Open source MIT license.\n- Universal ARM64 + ARM64e DEB verified by CI."
+        }
+      ]
+    }
+  ]
+}

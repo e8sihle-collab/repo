@@ -53,6 +53,16 @@ for deb in sorted((root / "debs").glob("*.deb")):
             "Depiction: " + base + "e8WALiquid.html",
             "SileoDepiction: " + base + "e8WALiquid.json",
         ])
+    if ident[:2] == ("com.ehgpt.fix", "0.4.0~beta2"):
+        base = "https://e8sihle-collab.github.io/repo/"
+        lines = [s for s in lines if s.partition(":")[0].lower() not in {"icon", "homepage", "depiction", "sileodepiction", "description"}]
+        lines.extend([
+            "Description: Unofficial legacy ChatGPT diagnostics and opt-in experimental exact-build crash recovery. Free beta; device testing pending.",
+            "Icon: " + base + "e8GPTFix-icon.png",
+            "Homepage: " + base + "e8GPTFix.html",
+            "Depiction: " + base + "e8GPTFix.html",
+            "SileoDepiction: " + base + "e8GPTFix.json",
+        ])
     data = deb.read_bytes()
     rel = "debs/" + deb.name
     (out / rel).write_bytes(data)
@@ -83,9 +93,10 @@ for icon in ("CydiaIcon.png", "CydiaIcon@2x.png", "CydiaIcon@3x.png"):
     if asset.is_file():
         shutil.copyfile(asset, out / icon)
 # Explicit allowlist: never copy private source, installers or logs into Pages.
-for name in ("e8WALiquid.html", "e8WALiquid.json", "e8WALiquid-icon.png", "e8WALiquid-10.0.0-rc9-universal.dylib", "after-hours-story.jpg"):
+for name in ("e8WALiquid.html", "e8WALiquid.json", "e8WALiquid-icon.png", "e8WALiquid-10.0.0-rc9-universal.dylib", "after-hours-story.jpg", "e8GPTFix.html", "e8GPTFix.json", "e8GPTFix-icon.png"):
     asset = root / name
     if asset.is_file():
         shutil.copyfile(asset, out / name)
 (out / ".nojekyll").touch()
 print(f"Indexed {len(entries)} packages in {out}")
+

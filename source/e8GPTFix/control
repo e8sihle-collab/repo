@@ -1,0 +1,10 @@
+Package: com.ehgpt.fix
+Name: e8GPT Fix
+Version: 0.4.0~beta2
+Architecture: iphoneos-arm64
+Description: Unofficial experimental legacy ChatGPT crash recovery and private local diagnostics. Experimental beta; exact build only.
+Maintainer: e8sihle
+Author: e8sihle
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate
+Icon: file:///var/jb/Library/Application%20Support/EHGPTFix/icon.png
