@@ -1,0 +1,49 @@
+name: Publish e8GPT Fix beta 2 source and package
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.repository == 'e8sihle-collab/repo' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish exact approved files
+        run: |
+          set -euo pipefail
+          archive=e8GPTFix-beta2-public-release.zip
+          echo "0b179c8e1039c9b64e3ff5d79a09b13adbe682a739de8efaf77d90bc01f97c87  $archive" | sha256sum -c -
+          python3 - <<'PYCODE'
+          from zipfile import ZipFile
+          from pathlib import Path
+          expected = ['source/e8GPTFix/EHGPTFix.plist', 'source/e8GPTFix/LICENSE', 'source/e8GPTFix/Makefile', 'source/e8GPTFix/README.md', 'source/e8GPTFix/Tweak.x', 'source/e8GPTFix/control', 'source/e8GPTFix/layout/Library/Application Support/EHGPTFix/icon.png', 'e8GPTFix-icon.png', 'e8GPTFix.html', 'e8GPTFix.json', 'build.py', 'README.md', 'debs/e8GPTFix-0.4.0-beta2-universal.deb']
+          with ZipFile('e8GPTFix-beta2-public-release.zip') as z:
+              assert sorted(z.namelist()) == sorted(expected)
+              assert all(not name.startswith('/') and '..' not in Path(name).parts for name in expected)
+              for name in expected:
+                  p = Path(name)
+                  p.parent.mkdir(parents=True, exist_ok=True)
+                  p.write_bytes(z.read(name))
+          PYCODE
+          deb=debs/e8GPTFix-0.4.0-beta2-universal.deb
+          echo "5f53d0585cd9c019ea6f7a87f13948342a60e1d16cbbd347ac04192a262cf846  $deb" | sha256sum -c -
+          test "$(dpkg-deb -f "$deb" Package)" = com.ehgpt.fix
+          test "$(dpkg-deb -f "$deb" Version)" = '0.4.0~beta2'
+          test "$(dpkg-deb -f "$deb" Name)" = 'e8GPT Fix'
+          mkdir -p scripts
+          cp build.py scripts/build.py
+          python3 scripts/build.py /tmp/e8-pages-test
+          grep -A15 '^Package: com.ehgpt.fix$' /tmp/e8-pages-test/Packages
+          grep -F 'SileoDepiction: https://e8sihle-collab.github.io/repo/e8GPTFix.json' /tmp/e8-pages-test/Packages
+          test -s /tmp/e8-pages-test/e8GPTFix.html
+          test -s /tmp/e8-pages-test/e8WALiquid.html
+          git rm "$archive"
+          git add build.py README.md e8GPTFix.html e8GPTFix.json e8GPTFix-icon.png source/e8GPTFix
+          git add -f "$deb"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish e8GPT Fix beta 2 universal DEB and MIT source'
+          git push origin HEAD:main
