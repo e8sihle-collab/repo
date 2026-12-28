@@ -30,6 +30,32 @@ An unofficial experimental rootless tweak for legacy ChatGPT, with local HTTP st
 - [MIT-licensed source](source/e8GPTFix)
 - Developer: **e8sihle**. Independent, not affiliated with OpenAI.
 
+## Development catalog
+
+These are work-in-progress previews, not public releases. Versions indicate development snapshots; device compatibility is not certified. No new DEBs have been added to Sileo by this catalog update.
+
+| Project | Development snapshot | Focus |
+| --- | --- | --- |
+| e8SpotifyGlass | 5.0.0 beta 10 | Glass-inspired Spotify styling for older iOS, with an emphasis on the mini-player, tab bar and motion. |
+| e8WALiquid — next generation | Newer development builds | Continued work on glass coverage, native layouts and adaptive visuals. RC9 remains the public release. |
+| E8 Glass Studio | 0.8.0 | A standalone experimental app for refining Metal-rendered glass, refraction, materials and interaction. |
+| E8 GlassKit | 0.8.0 | Reusable glass rendering components for exploration across app interfaces. |
+| E8 GlassLab | 0.3.1 | Visual test lab for lenses, moving surfaces and rendering experiments. |
+| e8Weather27 | 0.5.0 | A visual refresh for stock Weather, exploring modern glass while retaining native functions. |
+| e8ClockFonts | 1.1.0 | Custom Lock Screen typography, designed to work alongside compatible glass styling. |
+| e8Lock27 | Prototype | Lock Screen visual experiments for older devices, with a focus on depth and glass. |
+| e8GitHub | 1.0 beta 3 | Experimental compatibility work for the GitHub iOS app. |
+| e8ClaudeFix | 0.7.0 installer | Experimental Claude compatibility and crash diagnostics; no public build or promised fix. |
+| e8WABackup | 1.0.1 | Media backup experiments for WhatsApp and Google Drive; verify a backup before removing local files. |
+| e8Infinity | 0.1.0 | A diagnostic prototype for memory and storage visibility. It does not create additional physical capacity. |
+| e8Runtime | 0.6.1 script | Developer-focused runtime and UI inspection experiments with local diagnostic exports. |
+| e8GlassInspector | 1.0.0 | A research tool for inspecting glass-related view hierarchies and rendering behavior. |
+| e8Tempo | 0.2.1 | Spotify debugging and interface experimentation. |
+| e8SpotifyDiagnostics | Diagnostic prototype | Local diagnostic tooling for investigating Spotify behavior on older iOS. |
+| e8DevTools | Prototype | Early development tooling for local tweak investigation. |
+
+[Explore the interactive project catalog](https://e8sihle-collab.github.io/repo/#projects) · [Shop e8](https://e8sihle-shop.fourthwall.com/)
+
 ## Publish an update
 
 1. Build and test a rootless Theos package. Keep editable source and device logs in private development storage.
