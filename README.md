@@ -6,6 +6,16 @@ Independent rootless iOS tweaks by [e8sihle](https://github.com/e8sihle-collab).
 
 Add **https://e8sihle-collab.github.io/repo/** to Sileo, or visit the [public repository site](https://e8sihle-collab.github.io/repo/).
 
+## e8Connect 1.3.1 · Free
+
+See your Bluetooth earbuds’ battery when they connect. A compact card shows the charge each earbud reports, with an optional case reading and haptics that follow your swipe.
+
+Open **Settings → e8Connect** to choose a layout. For real readings only, turn on **Show charging case**, choose **Leave blank**, open the lid and tap **Show connected device**. Case reporting varies by model and firmware.
+
+Built for rootless iOS 15+ with PreferenceLoader and tweak injection. The package contains arm64 and arm64e builds. Hardware testing of the new case reader is still pending.
+
+[Preview and setup](https://e8sihle-collab.github.io/repo/e8Connect.html) · [Download the DEB](https://e8sihle-collab.github.io/repo/debs/com.e8.connect_1.3.1_iphoneos-arm64.deb) · [Report an issue](https://github.com/e8sihle-collab/repo/issues)
+
 ## e8WALiquid 10.0.0 RC9 • Free public release candidate
 
 Adaptive glass for WhatsApp: native Chats, Calls and Updates layouts, adaptive header pills, menus and photo controls, responsive rim/sheen and spring motion. Optional developer tools are off by default.

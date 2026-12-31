@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f6fc" media="(prefers-color-scheme: light)">
+<title>e8Connect 1.3.1 · e8 Tweaks</title>
+<meta name="description" content="See Bluetooth earbud and case battery levels on connection. Preview e8Connect, a free tweak for rootless iPhones.">
+<link rel="icon" href="e8Connect-icon.png">
+<style>
+:root{color-scheme:light dark;--bg:#f3f6fc;--fg:#121826;--muted:#4c5b70;--blue:#075ace;--paper:white;--line:#1327521d;--track:#e6ebf3}
+@media(prefers-color-scheme:dark){:root{--bg:#0a101d;--fg:#f7f9ff;--muted:#b8c6dc;--blue:#86bdff;--paper:#1c2433;--line:#b9ceff29;--track:#28354a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+main{width:min(100% - 38px,980px);margin:auto;padding:22px 0 44px}a{color:var(--blue);text-underline-offset:3px}nav,footer,.brand,.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav,footer{justify-content:space-between;font-size:.9rem}nav a,footer a{text-decoration:none;font-weight:600}
+header{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;margin:48px 0 38px}
+.brand img{border-radius:23%;box-shadow:0 8px 16px #054bde24}.brand{font-weight:650}h1,h2,p,figure{margin:0}h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.06;letter-spacing:-.055em;margin:22px 0 15px}h2{font-size:1.38rem;letter-spacing:-.035em;line-height:1.2;margin-bottom:10px}
+p,ol,footer,small,figcaption,nav span{color:var(--muted)}strong{color:var(--fg);font-weight:600}.intro{font-size:1.13rem;max-width:41ch}.actions{margin:22px 0 14px;gap:16px}.actions a{font-weight:600;font-size:.96rem}.cta{background:#075cd3;color:white;border-radius:30px;padding:12px 21px;text-decoration:none}
+figure{background:radial-gradient(ellipse at 85% 6%,#75e0ff,transparent 55%),linear-gradient(145deg,#2858ef,#101d63);padding:25px 8%;border-radius:34px;text-align:center;color:#151725}
+.switch[hidden]{display:none}.switch{display:inline-flex;background:#10173d70;border-radius:24px;padding:4px;gap:2px;margin-bottom:19px}button{font-size:.86rem;line-height:1.2;font-family:inherit;font-weight:600;color:white;background:transparent;padding:10px 15px;border:none;border-radius:24px;cursor:pointer}button[aria-pressed=true]{color:#112653;background:#fff}button:focus-visible{outline:3px solid #ffd300}
+.sheet{background:white;padding:7% 5% 8%;border-radius:36px;box-shadow:0 16px 40px #08163b40;max-width:340px;margin:auto}
+.sheet b{font-size:1.35rem;letter-spacing:-.03em}.pair{display:flex;justify-content:center;margin-top:5%}.unit{width:50%;display:grid;justify-items:center;gap:5px;font-size:1rem}.art{width:100%;aspect-ratio:1;background:url(e8Connect-audio.png) left center / 200% auto no-repeat}.box .art{background-position:right center}.ring{border-radius:50%;width:30px;height:30px;background:radial-gradient(circle,#fff 53%,transparent 56%),conic-gradient(#19bd53 var(--level),#d6f4e1 0)}.single .box{display:none}figcaption{color:#e3f0ff;font-size:.8rem;margin-top:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}section{padding:25px;background:var(--paper);border:1px solid var(--line);border-radius:23px}section p+p{margin-top:12px}ol{padding-left:1.25em;margin:0}li+li{margin-top:6px}li::marker{color:var(--blue);font-weight:650}details{padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:20px}summary{cursor:pointer;font-weight:600}code{overflow-wrap:anywhere;font-size:.85rem}details p{margin-top:10px}
+@media(max-width:740px){main{max-width:510px}header,.grid{grid-template-columns:1fr;gap:18px}header{margin:30px 0 18px}section{padding:21px}figure{padding:20px 6%}.sheet{max-width:300px}.brand img{width:46px;height:46px}h1{margin-top:16px}button{padding:10px 12px}}
+@media(prefers-reduced-motion:no-preference){.sheet{animation:rise .55s cubic-bezier(.18,.84,.34,1.17)}@keyframes rise{from{transform:translateY(16px);opacity:0}}}
+</style>
+</head>
+<body><main>
+<nav><a href="./">← e8 Tweaks</a><span>Free · Rootless · 1.3.1</span></nav>
+<header>
+<div><div class="brand"><img src="e8Connect-icon.png" alt="" width="56" height="56">e8Connect</div>
+<h1>Check the charge before you press play.</h1>
+<p class="intro">Connect your Bluetooth earbuds and a card slides up with the battery levels they report. See which bud needs a top-up and whether the case has enough charge to help.</p>
+<div class="actions"><a class="cta" href="sileo://source/https://e8sihle-collab.github.io/repo/">Add source to Sileo</a><a href="debs/com.e8.connect_1.3.1_iphoneos-arm64.deb">Download DEB</a></div>
+<small>Search for <strong>e8Connect</strong> in Sileo after adding the source.</small></div>
+<figure>
+<div class="switch" role="group" aria-label="Preview layout" hidden><button type="button" aria-pressed="false">Earbuds</button><button type="button" aria-pressed="true">With case</button></div>
+<div class="sheet" aria-live="polite"><b>e8 Buds</b><div class="pair">
+<div class="unit"><div class="art"></div><span class="ring" style="--level:86%"></span><span aria-label="Earbuds 86%">86%</span></div>
+<div class="unit box"><div class="art"></div><span class="ring" style="--level:52%"></span><span aria-label="Case 52%">52%</span></div>
+</div></div><figcaption>Layout preview · Example battery levels</figcaption>
+</figure>
+</header>
+<div class="grid">
+<section><h2>One swipe to dismiss</h2><p>Drag the card down. On supported iPhones, the haptics follow your finger and soften when you pause. Leave the card alone and it closes on its own.</p><p>The card follows Light and Dark Mode and respects Reduce Motion. You can turn off progressive haptics in Settings.</p></section>
+<section><h2>Set it up</h2><ol><li>Install in Sileo and respring when prompted. Pair your earbuds in iOS Bluetooth settings.</li><li>Open <strong>Settings → e8Connect</strong>. The welcome tour starts with earbuds only.</li><li>For real case levels, enable <strong>Show charging case</strong> and choose <strong>Leave blank</strong>.</li><li>Connect your earbuds, open the lid nearby and tap <strong>Show connected device</strong>.</li></ol></section>
+<section><h2>What’s new in 1.3.1</h2><p>e8Connect checks iOS for a separate case reading, including for AirPods. For compatible Galaxy Buds, it can also check an existing Bluetooth connection when access is already authorized.</p><p>Some models report a single level for both earbuds. A blank case means there’s no reading. If you opt into <strong>Sample</strong>, a labeled 80% appears until a real value arrives.</p></section>
+<section><h2>Will it work with my pair?</h2><p>Battery detail depends on the model, firmware and iOS. The Galaxy Buds reader uses the format documented on Buds3 Pro. Physical testing of this reader is pending.</p><p>The card appears on connection while your iPhone is unlocked. Opening the lid alone may not trigger it. To use e8Connect automatically with recognized AirPods, turn off <strong>Prefer native AirPods card</strong>.</p></section>
+</div>
+<details><summary>Requirements and package information</summary>
+<p>Built for rootless iOS 15.0 and later with PreferenceLoader and tweak injection. Includes arm64 and arm64e. Device support varies.</p>
+<p>Source URL <a href="./">https://e8sihle-collab.github.io/repo/</a></p>
+<p>Package <code>com.e8.connect</code> · Version 1.3.1 · 307,812 bytes</p>
+<p>SHA-256 <code>063369bf7e59588120226022af6800c0aba7b080616d8d5f2f8aecd0c3f4f63b</code></p></details>
+<footer><span>By e8sihle · Independent of Apple and Samsung</span><a href="https://github.com/e8sihle-collab/repo/issues">Report an issue ↗</a></footer>
+</main>
+<script>
+const group=document.querySelector('.switch'), buttons=group.querySelectorAll('button'), sheet=document.querySelector('.sheet');
+group.hidden=false;
+buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+ sheet.classList.toggle('single',i===0);
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+}));
+</script>
+</body></html>

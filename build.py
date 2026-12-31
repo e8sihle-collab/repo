@@ -73,6 +73,23 @@ for deb in sorted((root / "debs").glob("*.deb")):
             "Depiction: " + base + "BTMicRouter.html",
             "SileoDepiction: " + base + "BTMicRouter.json",
         ])
+    if ident[:2] == ("com.e8.connect", "1.3.1"):
+        base = "https://e8sihle-collab.github.io/repo/"
+        # Replace the full multiline description, including its continuation lines.
+        drop = {"icon", "homepage", "depiction", "sileodepiction", "description"}
+        filtered = []
+        for line in lines:
+            if not line.startswith((" ", "\t")):
+                keep = line.partition(":")[0].lower() not in drop
+            if keep:
+                filtered.append(line)
+        lines = filtered + [
+            "Description: See your earbuds’ battery as soon as they connect. Add the case on supported models.",
+            "Icon: " + base + "e8Connect-icon.png",
+            "Homepage: " + base + "e8Connect.html",
+            "Depiction: " + base + "e8Connect.html",
+            "SileoDepiction: " + base + "e8Connect.json",
+        ]
     data = deb.read_bytes()
     rel = "debs/" + deb.name
     (out / rel).write_bytes(data)
@@ -103,7 +120,7 @@ for icon in ("CydiaIcon.png", "CydiaIcon@2x.png", "CydiaIcon@3x.png"):
     if asset.is_file():
         shutil.copyfile(asset, out / icon)
 # Explicit allowlist: never copy private source, installers or logs into Pages.
-for name in ("e8WALiquid.html", "e8WALiquid.json", "e8WALiquid-icon.png", "e8WALiquid-10.0.0-rc9-universal.dylib", "after-hours-story.jpg", "e8GPTFix.html", "e8GPTFix.json", "e8GPTFix-icon.png", "BTMicRouter.html", "BTMicRouter.json", "BTMicRouter-icon.png"):
+for name in ("e8WALiquid.html", "e8WALiquid.json", "e8WALiquid-icon.png", "e8WALiquid-10.0.0-rc9-universal.dylib", "after-hours-story.jpg", "e8GPTFix.html", "e8GPTFix.json", "e8GPTFix-icon.png", "BTMicRouter.html", "BTMicRouter.json", "BTMicRouter-icon.png", "e8Connect.html", "e8Connect.json", "e8Connect-icon.png", "e8Connect-audio.png"):
     asset = root / name
     if asset.is_file():
         shutil.copyfile(asset, out / name)

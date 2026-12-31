@@ -1,0 +1,110 @@
+{
+  "minVersion": "0.4",
+  "class": "DepictionTabView",
+  "tintColor": "#0878EF",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "Details",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "How much charge is left?"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Connect your Bluetooth earbuds while your iPhone is unlocked. **e8Connect** slides up with the battery level so you can check it before you press play. If one earbud is running low, separate left and right readings show you which one to put back in the case."
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "A card you can feel"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Swipe down to dismiss. On supported iPhones, optional haptics grow as you drag and fade when you pause. Leave the card alone and it closes on its own. It follows Light and Dark Mode and respects Reduce Motion."
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Choose what you see"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Start with just your earbuds or add the charging case in **Settings → e8Connect**. Keep Apple’s own card for recognized AirPods, or turn off **Prefer native AirPods card** to use e8Connect on connection. You can change these settings without a respring."
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Check your case"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Turn on **Show charging case** and choose **Leave blank**. Open the lid near your iPhone and tap **Show connected device**. Use **Preview** to try layouts with example data.\n\nSome earbuds report one level for the pair. Others report each earbud and the case separately. A missing percentage means no reading was available. The optional **Sample** displays a fixed 80% only when the case reading is missing."
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Before installing"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Requires a rootless jailbreak with tweak injection and PreferenceLoader. Pair through iOS Bluetooth settings first. The card appears on connection. Opening the lid alone may not trigger it."
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Version",
+          "text": "1.3.1"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Developer",
+          "text": "e8sihle"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Price",
+          "text": "Free"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "iOS target",
+          "text": "15.0 or later"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Rootless",
+          "text": "arm64 / arm64e"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Preview the card and see setup steps",
+          "action": "https://e8sihle-collab.github.io/repo/e8Connect.html"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Report an issue",
+          "action": "https://github.com/e8sihle-collab/repo/issues"
+        }
+      ]
+    },
+    {
+      "class": "DepictionStackView",
+      "tabname": "Changes",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "1.3.1 · Case battery"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "e8Connect now checks for a separate case level from iOS, including for AirPods. For compatible Galaxy Buds, it can also read the case over an already authorized Bluetooth connection.\n\nThe card updates when new readings arrive. A real case level, even 0%, takes priority over the optional sample. An earbud percentage is never used to estimate the case."
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Model support"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Availability depends on the model, firmware and what iOS exposes. The Galaxy Buds reader targets the battery format documented on Buds3 Pro. Physical testing of the new reader is pending."
+        }
+      ]
+    }
+  ]
+}
