@@ -30,9 +30,21 @@ An unofficial experimental rootless tweak for legacy ChatGPT, with local HTTP st
 - [MIT-licensed source](source/e8GPTFix)
 - Developer: **e8sihle**. Independent, not affiliated with OpenAI.
 
+## BTMic Router 2.1.1 • Free public release
+
+**Keep your AirPods. Use your iPhone mic.** BTMic Router lets you keep Bluetooth earphones connected for audio output while selecting the iPhone's built-in microphone for input. If your AirPods microphone sounds muffled or compressed, this gives you another option for potentially clearer voice notes and calls. Results depend on the app, iPhone and Bluetooth route.
+
+Rootless jailbreak; iOS 15.0+ declared minimum; ARM64 Mach-O verified. Requires tweak injection and PreferenceLoader; CCSupport recommended for the Control Center module. Developer reports the build works on their device; compatibility across apps and devices has not been independently tested. Siri and call behavior varies; cellular call routing is off by default.
+
+**Security:** Security note: this build uses permissive (0777) permissions for its shared routing-settings and diagnostic-log directory. Other processes able to access that directory can read or modify these files. Disable diagnostic logging if you do not need it, do not share raw logs, and use on a trusted jailbreak setup only. Permission hardening is planned, not included in 2.1.1.
+
+- [Release details and security notes](https://e8sihle-collab.github.io/repo/BTMicRouter.html)
+- [Rootless ARM64 DEB](https://e8sihle-collab.github.io/repo/debs/com.user.btmicrouter_2.1.1_iphoneos-arm64.deb)
+- Developer: **e8sihle**. Independent, not affiliated with Apple.
+
 ## Development catalog
 
-These are work-in-progress previews, not public releases. Versions indicate development snapshots; device compatibility is not certified. No new DEBs have been added to Sileo by this catalog update.
+These are work-in-progress previews, not public releases. Versions indicate development snapshots; device compatibility is not certified. These development snapshots remain separate from the public releases above.
 
 | Project | Development snapshot | Focus |
 | --- | --- | --- |

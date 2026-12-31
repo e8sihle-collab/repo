@@ -1,0 +1,72 @@
+{
+  "minVersion": "0.4",
+  "class": "DepictionTabView",
+  "tintColor": "#2C92E8",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "Details",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "Keep your AirPods. Use your iPhone mic."
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "BTMic Router lets you keep Bluetooth earphones connected for audio output while selecting the iPhone's built-in microphone for input. If your AirPods microphone sounds muffled or compressed, this gives you another option for potentially clearer voice notes and calls. Results depend on the app, iPhone and Bluetooth route."
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Features"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Choose the available built-in microphone position, adjust input gain and noise-mode options, test live microphone levels, use per-app controls, and switch routing through the companion app or optional Control Center module. Siri and voice setup routing are experimental; Hey Siri wake-word detection is not changed."
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Version",
+          "text": "2.1.1"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Developer",
+          "text": "e8sihle"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Price",
+          "text": "Free"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Architecture",
+          "text": "Rootless ARM64"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Minimum iOS",
+          "text": "15.0 (declared)"
+        },
+        {
+          "class": "DepictionHeaderView",
+          "title": "Compatibility and security"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Rootless jailbreak; iOS 15.0+ declared minimum; ARM64 Mach-O verified. Requires tweak injection and PreferenceLoader; CCSupport recommended for the Control Center module. Developer reports the build works on their device; compatibility across apps and devices has not been independently tested. Siri and call behavior varies; cellular call routing is off by default.\n\n**Security note: this build uses permissive (0777) permissions for its shared routing-settings and diagnostic-log directory. Other processes able to access that directory can read or modify these files. Disable diagnostic logging if you do not need it, do not share raw logs, and use on a trusted jailbreak setup only. Permission hardening is planned, not included in 2.1.1.**\n\nMic Test requests microphone permission. Do not share raw diagnostic logs."
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Release details",
+          "action": "https://e8sihle-collab.github.io/repo/BTMicRouter.html"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Report an issue",
+          "action": "https://github.com/e8sihle-collab/repo/issues"
+        }
+      ]
+    }
+  ]
+}

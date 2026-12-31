@@ -63,6 +63,16 @@ for deb in sorted((root / "debs").glob("*.deb")):
             "Depiction: " + base + "e8GPTFix.html",
             "SileoDepiction: " + base + "e8GPTFix.json",
         ])
+    if ident[:2] == ("com.user.btmicrouter", "2.1.1"):
+        base = "https://e8sihle-collab.github.io/repo/"
+        lines = [s for s in lines if s.partition(":")[0].lower() not in {"icon", "homepage", "depiction", "sileodepiction", "description"}]
+        lines.extend([
+            "Description: Keep AirPods or Bluetooth audio connected while using the iPhone microphone for potentially clearer speech. Read the security notes before installing.",
+            "Icon: " + base + "BTMicRouter-icon.png",
+            "Homepage: " + base + "BTMicRouter.html",
+            "Depiction: " + base + "BTMicRouter.html",
+            "SileoDepiction: " + base + "BTMicRouter.json",
+        ])
     data = deb.read_bytes()
     rel = "debs/" + deb.name
     (out / rel).write_bytes(data)
@@ -93,7 +103,7 @@ for icon in ("CydiaIcon.png", "CydiaIcon@2x.png", "CydiaIcon@3x.png"):
     if asset.is_file():
         shutil.copyfile(asset, out / icon)
 # Explicit allowlist: never copy private source, installers or logs into Pages.
-for name in ("e8WALiquid.html", "e8WALiquid.json", "e8WALiquid-icon.png", "e8WALiquid-10.0.0-rc9-universal.dylib", "after-hours-story.jpg", "e8GPTFix.html", "e8GPTFix.json", "e8GPTFix-icon.png"):
+for name in ("e8WALiquid.html", "e8WALiquid.json", "e8WALiquid-icon.png", "e8WALiquid-10.0.0-rc9-universal.dylib", "after-hours-story.jpg", "e8GPTFix.html", "e8GPTFix.json", "e8GPTFix-icon.png", "BTMicRouter.html", "BTMicRouter.json", "BTMicRouter-icon.png"):
     asset = root / name
     if asset.is_file():
         shutil.copyfile(asset, out / name)
