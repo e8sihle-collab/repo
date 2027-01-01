@@ -1,0 +1,45 @@
+name: Mirror public DEBs for download counts
+on:
+  push:
+    branches: [main]
+    paths: ['debs/**', '.github/workflows/download-counts.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: public-deb-mirror
+  cancel-in-progress: false
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate public package index
+        run: |
+          mkdir -p scripts
+          cp build.py scripts/build.py
+          python3 scripts/build.py _site
+      - name: Sync public DEBs without resetting download counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=public-debs
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title "Public DEB downloads" --notes "Download mirrors of the public e8 Tweaks repository. See the individual package pages for requirements, limitations and credits. GitHub counts downloads of these assets only, not installs or Sileo requests to the original repository." --latest=false
+          fi
+          gh release view "$tag" --json assets > /tmp/e8-assets.json
+          shopt -s nullglob
+          for deb in _site/debs/*.deb; do
+            name=$(basename "$deb")
+            if jq -e --arg n "$name" '.assets[] | select(.name == $n)' /tmp/e8-assets.json >/dev/null; then
+              temp=$(mktemp -d)
+              gh release download "$tag" --pattern "$name" --dir "$temp"
+              cmp "$deb" "$temp/$name" || { echo "Existing asset differs; bump package version instead of overwriting"; exit 1; }
+              rm -rf "$temp"
+            else
+              gh release upload "$tag" "$deb"
+            fi
+          done
