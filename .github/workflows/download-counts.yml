@@ -43,3 +43,25 @@ jobs:
               gh release upload "$tag" "$deb"
             fi
           done
+          # Experimental flat APT mirror. Keep the primary Pages feed untouched.
+          python3 - <<'PY'
+          import bz2, gzip, hashlib, pathlib
+          src=pathlib.Path('_site')
+          target=pathlib.Path('_tracked-index')
+          target.mkdir(exist_ok=True)
+          packages=src.joinpath('Packages').read_text().replace('Filename: ./debs/', 'Filename: ./').encode()
+          indexes={'Packages':packages,'Packages.gz':gzip.compress(packages,mtime=0),'Packages.bz2':bz2.compress(packages)}
+          release='Origin: e8 Tweaks (counted mirror)\nLabel: e8 Tweaks (counted mirror)\nSuite: stable\nVersion: 1.0\nArchitectures: iphoneos-arm64\nComponents: main\nDescription: Experimental counted download mirror of e8 Tweaks\n'
+          for name,data in indexes.items():
+              target.joinpath(name).write_bytes(data)
+          for label,algo in (('MD5Sum','md5'),('SHA256','sha256')):
+              release+=label+':\n'
+              for name,data in indexes.items():
+                  release+=f' {hashlib.new(algo,data).hexdigest()} {len(data)} {name}\n'
+          target.joinpath('Release').write_text(release)
+          PY
+          # Only regenerated metadata may be replaced; DEB counters remain intact.
+          gh release upload "$tag" _tracked-index/Packages _tracked-index/Packages.gz _tracked-index/Packages.bz2 _tracked-index/Release --clobber
+          for icon in _site/CydiaIcon*.png; do
+            gh release upload "$tag" "$icon" --clobber
+          done
