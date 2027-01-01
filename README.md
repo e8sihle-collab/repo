@@ -14,14 +14,14 @@ Open **Settings → e8Connect** to choose a layout. For real readings only, turn
 
 Built for rootless iOS 15+ with PreferenceLoader and tweak injection. The package contains arm64 and arm64e builds. Hardware testing of the new case reader is still pending.
 
-[Preview and setup](https://e8sihle-collab.github.io/repo/e8Connect.html) · [Download the DEB](https://e8sihle-collab.github.io/repo/debs/com.e8.connect_1.3.1_iphoneos-arm64.deb) · [Report an issue](https://github.com/e8sihle-collab/repo/issues)
+[Preview and setup](https://e8sihle-collab.github.io/repo/e8Connect.html) · [Download the DEB](https://github.com/e8sihle-collab/repo/releases/download/public-debs/com.e8.connect_1.3.1_iphoneos-arm64.deb) · [Report an issue](https://github.com/e8sihle-collab/repo/issues)
 
 ## e8WALiquid 10.0.0 RC9 • Free public release candidate
 
 Adaptive glass for WhatsApp: native Chats, Calls and Updates layouts, adaptive header pills, menus and photo controls, responsive rim/sheen and spring motion. Optional developer tools are off by default.
 
 - [Release details, compatibility, credits and privacy](https://e8sihle-collab.github.io/repo/e8WALiquid.html)
-- [Universal rootless DEB](https://e8sihle-collab.github.io/repo/debs/e8WALiquid-10.0.0-rc9-arm64e-universal.deb) (ARM64 + ARM64E; minimum compiled target iOS 15.5)
+- [Universal rootless DEB](https://github.com/e8sihle-collab/repo/releases/download/public-debs/e8WALiquid-10.0.0-rc9-arm64e-universal.deb) (ARM64 + ARM64E; minimum compiled target iOS 15.5)
 - [Raw universal dylib](https://e8sihle-collab.github.io/repo/e8WALiquid-10.0.0-rc9-universal.dylib) (for inspection only; use DEB to install)
 - [Support / issue reports](https://github.com/e8sihle-collab/repo/issues). Please remove any private chat content or personal information from reports.
 
@@ -36,7 +36,7 @@ An unofficial experimental rootless tweak for legacy ChatGPT, with local HTTP st
 **Caution:** Recovery is off by default and applies only to ChatGPT 1.2024.348, build 12643679358, with an exact runtime fingerprint. It may omit conversation entries or cause crashes. Server restrictions and required updates are not bypassed. No automatic uploads; redact logs before sharing.
 
 - [Release details](https://e8sihle-collab.github.io/repo/e8GPTFix.html)
-- [Universal rootless DEB](https://e8sihle-collab.github.io/repo/debs/e8GPTFix-0.4.0-beta2-universal.deb)
+- [Universal rootless DEB](https://github.com/e8sihle-collab/repo/releases/download/public-debs/e8GPTFix-0.4.0-beta2-universal.deb)
 - [MIT-licensed source](source/e8GPTFix)
 - Developer: **e8sihle**. Independent, not affiliated with OpenAI.
 
@@ -49,7 +49,7 @@ Rootless jailbreak; iOS 15.0+ declared minimum; ARM64 Mach-O verified. Requires 
 **Security:** Security note: this build uses permissive (0777) permissions for its shared routing-settings and diagnostic-log directory. Other processes able to access that directory can read or modify these files. Disable diagnostic logging if you do not need it, do not share raw logs, and use on a trusted jailbreak setup only. Permission hardening is planned, not included in 2.1.1.
 
 - [Release details and security notes](https://e8sihle-collab.github.io/repo/BTMicRouter.html)
-- [Rootless ARM64 DEB](https://e8sihle-collab.github.io/repo/debs/com.user.btmicrouter_2.1.1_iphoneos-arm64.deb)
+- [Rootless ARM64 DEB](https://github.com/e8sihle-collab/repo/releases/download/public-debs/com.user.btmicrouter_2.1.1_iphoneos-arm64.deb)
 - Developer: **e8sihle**. Independent, not affiliated with Apple.
 
 ## Development catalog
@@ -77,6 +77,10 @@ These are work-in-progress previews, not public releases. Versions indicate deve
 | e8DevTools | Prototype | Early development tooling for local tweak investigation. |
 
 [Explore the interactive project catalog](https://e8sihle-collab.github.io/repo/#projects) · [Shop e8](https://e8sihle-shop.fourthwall.com/)
+
+## Download activity
+
+[Live download-count dashboard](https://e8sihle-collab.github.io/repo/downloads.html) · [GitHub traffic (maintainers)](https://github.com/e8sihle-collab/repo/graphs/traffic). GitHub release-asset counts cover mirror downloads only, not direct Sileo/APT requests or confirmed installs. Existing direct package URLs and Sileo metadata remain unchanged. The mirror only adds copies of validated public DEBs; for a withdrawn package, remove its matching mirror asset too. Never overwrite an existing versioned asset; publish a newer version instead.
 
 ## Publish an update
 

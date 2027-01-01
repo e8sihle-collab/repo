@@ -111,7 +111,7 @@ for label, algo in (("MD5Sum", "md5"), ("SHA256", "sha256")):
     for name, data in indexes.items():
         release += f" {hashlib.new(algo,data).hexdigest()} {len(data)} {name}\n"
 (out / "Release").write_text(release, encoding="utf-8")
-cards = "\n".join(f'<li><a href="{html.escape(rel,quote=True)}">{html.escape(meta.get("name") or meta["package"])}</a> <span>{html.escape(meta["version"])}</span></li>' for _,meta,rel in entries)
+cards = "\n".join(f'<li><a href="https://github.com/e8sihle-collab/repo/releases/download/public-debs/{html.escape(Path(rel).name,quote=True)}">{html.escape(meta.get("name") or meta["package"])}</a> <span>{html.escape(meta["version"])}</span> <a href="{html.escape(rel,quote=True)}" aria-label="Direct download, uncounted">Direct</a></li>' for _,meta,rel in entries)
 page = (root / "landing.html").read_text(encoding="utf-8").replace("<!-- PACKAGE_LIST -->",cards or "<li>No packages published yet.</li>")
 (out / "index.html").write_text(page, encoding="utf-8")
 # Place the source icons alongside Release and Packages for Sileo.
@@ -120,7 +120,7 @@ for icon in ("CydiaIcon.png", "CydiaIcon@2x.png", "CydiaIcon@3x.png"):
     if asset.is_file():
         shutil.copyfile(asset, out / icon)
 # Explicit allowlist: never copy private source, installers or logs into Pages.
-for name in ("e8WALiquid.html", "e8WALiquid.json", "e8WALiquid-icon.png", "e8WALiquid-10.0.0-rc9-universal.dylib", "after-hours-story.jpg", "e8GPTFix.html", "e8GPTFix.json", "e8GPTFix-icon.png", "BTMicRouter.html", "BTMicRouter.json", "BTMicRouter-icon.png", "e8Connect.html", "e8Connect.json", "e8Connect-icon.png", "e8Connect-audio.png"):
+for name in ("downloads.html", "e8WALiquid.html", "e8WALiquid.json", "e8WALiquid-icon.png", "e8WALiquid-10.0.0-rc9-universal.dylib", "after-hours-story.jpg", "e8GPTFix.html", "e8GPTFix.json", "e8GPTFix-icon.png", "BTMicRouter.html", "BTMicRouter.json", "BTMicRouter-icon.png", "e8Connect.html", "e8Connect.json", "e8Connect-icon.png", "e8Connect-audio.png"):
     asset = root / name
     if asset.is_file():
         shutil.copyfile(asset, out / name)
